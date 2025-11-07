@@ -1,15 +1,66 @@
-Welcome to your new TanStack app! 
+# Database Documentation Generator
 
-# Getting Started
+A web application that automatically generates documentation for PostgreSQL databases by querying the database schema and presenting it in a readable format.
 
-To run this application:
+## Features
+
+- Automatically scans all tables in a PostgreSQL database
+- Extracts column information including data types, constraints, and default values
+- Displays database schema in a clean, tabular format
+- Built with TanStack Router for fast navigation
+- Uses Tailwind CSS for responsive styling
+- Real-time schema updates with React Query
+
+## Prerequisites
+
+- PostgreSQL database
+- Node.js and pnpm installed
+
+## Getting Started
+
+1. **Set up environment variables**
+
+   Create a `.env` file in the root directory:
+   ```env
+   DATABASE_URL=postgresql://username:password@localhost:5432/your_database
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pnpm install
+   ```
+
+3. **Run the development server**
+
+   ```bash
+   pnpm dev
+   ```
+
+   The application will be available at `http://localhost:3000`
+
+## Database Commands
+
+This project uses Drizzle ORM for database management. Available commands:
 
 ```bash
-pnpm install
-pnpm start
+# Generate database migrations
+pnpm db:generate
+
+# Run database migrations
+pnpm db:migrate
+
+# Push schema changes to database
+pnpm db:push
+
+# Pull schema from database
+pnpm db:pull
+
+# Open Drizzle Studio for database management
+pnpm db:studio
 ```
 
-# Building For Production
+## Building For Production
 
 To build this application for production:
 
